@@ -1,0 +1,21 @@
+# hasil build
+target/
+
+# data lokal aplikasi (grup, kode akses, file yang dibagikan)
+/data/
+data/
+
+# file bantu IDE
+.idea/
+.vscode/
+.classpath
+.project
+.settings/
+bin/
+*.iml
+
+# sistem
+.DS_Store
+
+# gambar referensi desain (bukan bagian dari kode)
+/image.png
