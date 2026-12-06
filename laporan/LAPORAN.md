@@ -303,19 +303,7 @@ Use case diagram menggambarkan **apa saja yang bisa dilakukan setiap aktor terha
 
 ### Bentuk umum
 
-```
- Komputer Asisten                                  Laptop Mahasiswa
-+----------------------------------+             +----------------------------------+
-|  Aplikasi Asisten (JavaFX)       |             |  Aplikasi Mahasiswa (JavaFX)     |
-|   - layar Groups, Packages,      |             |   - layar masuk (connect)        |
-|     Activity                     |             |   - daftar berkas                |
-|   - Server WeShare di dalamnya --+--- TCP ----->   - pengunduh + resume            |
-|        (port 5050)               |   socket    |                                  |
-|                                  |             |                                  |
-|  data/config.json                |             |  ~/WeShareDownloads/             |
-|  data/storage/<paket>/<berkas>   |             |    berkas, berkas.part           |
-+----------------------------------+             +----------------------------------+
-```
+![Arsitektur WeShare](images/arsitektur.png)
 
 ### Pembagian modul
 
@@ -350,39 +338,11 @@ cara ini tampilan tidak perlu menyentuh isi socket.
 
 ### Alur masuk, daftar berkas, dan unduh (termasuk resume)
 
-```mermaid
-sequenceDiagram
-    participant M as Aplikasi Mahasiswa
-    participant S as Server WeShare
-    participant D as Disk mahasiswa
-
-    M->>S: AUTH (kode akses)
-    S-->>M: AUTH_OK (nama kelompok, nama paket)
-    M->>S: LIST
-    S-->>M: FILE_LIST (id, nama, ukuran, checksum)
-    M->>D: Baca ukuran berkas .part (misal 30 MB)
-    M->>S: DOWNLOAD (fileId, offset = 30 MB, checksum yang diingat)
-    S->>S: Cek berkas milik paket kelompok, cek checksum, cek offset
-    S-->>M: FILE_START (ukuran total, offset, checksum)
-    S-->>M: byte mentah mulai dari posisi 30 MB
-    S-->>M: FILE_END
-    M->>M: Hitung SHA-256 lalu bandingkan
-    M->>D: Ganti nama .part menjadi nama berkas asli
-```
+![Alur masuk, daftar berkas, dan unduh dengan resume](images/alur-unduh-resume.png)
 
 ### Status sebuah berkas pada aplikasi mahasiswa
 
-```mermaid
-stateDiagram-v2
-    [*] --> BelumMulai
-    BelumMulai --> Mengunduh: Download
-    Mengunduh --> Dijeda: Pause atau koneksi putus
-    Dijeda --> Mengunduh: Resume
-    Mengunduh --> Selesai: checksum cocok
-    Mengunduh --> Gagal: kesalahan
-    Gagal --> Mengunduh: Retry
-    Selesai --> Mengunduh: Download lagi
-```
+![Status sebuah berkas](images/status-berkas.png)
 
 ## 3.6 Rancangan Protokol Komunikasi
 
@@ -424,6 +384,8 @@ Aturan lengkap ada di [`../PROTOCOL.md`](../PROTOCOL.md).
 | Group (kelompok) | `id`, `name`, `accessCode`, `packageId` (boleh kosong). |
 | FileBundle (paket) | `id`, `name`, daftar `FileEntry`. |
 | FileEntry (berkas) | `id`, `name`, `size`, `checksum`, `storedPath`. |
+
+![Relasi data](images/relasi-data.png)
 
 Hubungannya: satu kelompok punya nol atau satu paket. Satu paket boleh dipakai banyak kelompok (misalnya dua
 kelompok dengan tugas sama). Satu paket berisi nol atau banyak berkas.
@@ -758,23 +720,23 @@ Hal-hal yang disengaja agar nyaman dipakai:
 
 **Aplikasi Asisten: daftar kelompok**
 
-![Groups](../docs/images/admin-groups.png)
+![Groups](images/admin-groups.png)
 
 **Aplikasi Asisten: paket dan berkas**
 
-![Packages](../docs/images/admin-packages.png)
+![Packages](images/admin-packages.png)
 
 **Aplikasi Asisten: aktivitas langsung dengan grafik kecepatan**
 
-![Activity](../docs/images/admin-activity.png)
+![Activity](images/admin-activity.png)
 
 **Aplikasi Mahasiswa: layar masuk**
 
-![Connect](../docs/images/client-connect.png)
+![Connect](images/client-connect.png)
 
 **Aplikasi Mahasiswa: mengunduh berkas**
 
-![Downloading](../docs/images/client-downloading.png)
+![Downloading](images/client-downloading.png)
 
 ## 4.8 Cara Membangun dan Menjalankan
 
