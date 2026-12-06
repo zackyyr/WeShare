@@ -206,11 +206,7 @@ WeShare terdiri dari tiga bagian yang bekerja bersama.
 
 Use case diagram menggambarkan **apa saja yang bisa dilakukan setiap aktor terhadap sistem**.
 
-> **Catatan:** gambar diagram dibuat dari prompt yang ada di
-> [`prompt-use-case-diagram.md`](prompt-use-case-diagram.md). Simpan hasilnya dengan nama
-> `images/usecase.png` di folder `laporan` ini, maka gambar di bawah akan muncul otomatis.
-
-![Use Case Diagram WeShare](images/usecase.png)
+![Use Case Diagram WeShare](images/diagram/usecase.png)
 
 ### Daftar use case
 
@@ -303,7 +299,7 @@ Use case diagram menggambarkan **apa saja yang bisa dilakukan setiap aktor terha
 
 ### Bentuk umum
 
-![Arsitektur WeShare](images/arsitektur.png)
+![Arsitektur WeShare](images/diagram/arsitektur.png)
 
 ### Pembagian modul
 
@@ -338,11 +334,11 @@ cara ini tampilan tidak perlu menyentuh isi socket.
 
 ### Alur masuk, daftar berkas, dan unduh (termasuk resume)
 
-![Alur masuk, daftar berkas, dan unduh dengan resume](images/alur-unduh-resume.png)
+![Alur masuk, daftar berkas, dan unduh dengan resume](images/diagram/sequence-diagram.png)
 
 ### Status sebuah berkas pada aplikasi mahasiswa
 
-![Status sebuah berkas](images/status-berkas.png)
+![Status sebuah berkas](images/diagram/status-berkas.png)
 
 ## 3.6 Rancangan Protokol Komunikasi
 
@@ -385,7 +381,7 @@ Aturan lengkap ada di [`../PROTOCOL.md`](../PROTOCOL.md).
 | FileBundle (paket) | `id`, `name`, daftar `FileEntry`. |
 | FileEntry (berkas) | `id`, `name`, `size`, `checksum`, `storedPath`. |
 
-![Relasi data](images/relasi-data.png)
+![Relasi data](images/diagram/relasi-data.png)
 
 Hubungannya: satu kelompok punya nol atau satu paket. Satu paket boleh dipakai banyak kelompok (misalnya dua
 kelompok dengan tugas sama). Satu paket berisi nol atau banyak berkas.
@@ -720,23 +716,23 @@ Hal-hal yang disengaja agar nyaman dipakai:
 
 **Aplikasi Asisten: daftar kelompok**
 
-![Groups](images/admin-groups.png)
+![Groups](images/ui/admin-groups.png)
 
 **Aplikasi Asisten: paket dan berkas**
 
-![Packages](images/admin-packages.png)
+![Packages](images/ui/admin-packages.png)
 
 **Aplikasi Asisten: aktivitas langsung dengan grafik kecepatan**
 
-![Activity](images/admin-activity.png)
+![Activity](images/ui/admin-activity.png)
 
 **Aplikasi Mahasiswa: layar masuk**
 
-![Connect](images/client-connect.png)
+![Connect](images/ui/client-connect.png)
 
 **Aplikasi Mahasiswa: mengunduh berkas**
 
-![Downloading](images/client-downloading.png)
+![Downloading](images/ui/client-downloading.png)
 
 ## 4.8 Cara Membangun dan Menjalankan
 
@@ -842,7 +838,6 @@ mati listrik, pemantauan langsung untuk asisten, dan tampilan yang rapi.
 | [`../PROTOCOL.md`](../PROTOCOL.md) | Aturan protokol lengkap. |
 | [`../docs/00-overview.md`](../docs/00-overview.md) sampai [`07-build-and-run.md`](../docs/07-build-and-run.md) | Rancangan awal: gambaran, kebutuhan, arsitektur, protokol, data, tampilan, rencana tes, build. |
 | [`../docs/08-test-results.md`](../docs/08-test-results.md) | Catatan hasil tes. |
-| [`prompt-use-case-diagram.md`](prompt-use-case-diagram.md) | Prompt untuk membuat gambar use case diagram. |
 
 ## Lampiran B. Contoh Pesan Protokol
 
